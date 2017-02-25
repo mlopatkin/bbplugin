@@ -18,11 +18,11 @@
 .idea/**/gradle.xml
 .idea/**/libraries
 
-.gradle
-/build/
-
 ## GRADLE
 #########
+.gradle
+build/
+
 # Ignore Gradle GUI config
 gradle-app.setting
 
