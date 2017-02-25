@@ -18,6 +18,17 @@ apply plugin: 'application'
 
 mainClassName = "name.mlopatkin.bitbucket.cli.Main"
 
+def retrofitVersion = '2.2.0'
+
 dependencies {
     compile project(':api')
+
+    compile "com.squareup.retrofit2:retrofit:${retrofitVersion}"
+    compile "com.squareup.retrofit2:converter-gson:${retrofitVersion}"
+
+    compile 'com.squareup.okhttp3:logging-interceptor:3.6.0'
+}
+
+run {
+    standardInput = System.in
 }
