@@ -14,6 +14,10 @@
  * limitations under the License.
  */
 
+apply plugin: 'application'
+
+mainClassName = "name.mlopatkin.bitbucket.cli.Main"
+
 dependencies {
     compile project(':api')
 }
