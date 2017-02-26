@@ -29,10 +29,13 @@ import retrofit2.http.POST;
  * >Doc</a>.
  */
 interface SigninService {
+
     String GRANT_TYPE_AUTH_CODE = "authorization_code";
 
+    String GRANT_TYPE_REFRESH_TOKEN = "refresh_token";
+
     /**
-     * The method exchanges a code from 3-legged oauth flow to a auth token and a refresh auth
+     * The method exchanges a code from 3-legged oauth flow to an auth token and a refresh auth
      * token.
      *
      * @param grantType always {@link #GRANT_TYPE_AUTH_CODE}
@@ -43,4 +46,17 @@ interface SigninService {
     @POST("access_token")
     Call<SigninResponse> getAuthToken(@Field("grant_type") String grantType,
                                       @Field("code") String code);
+
+    /**
+     * This method exchanges refresh token to an auth token. Refresh token can be obtained via
+     * {@link #getAuthToken(String, String)} call.
+     *
+     * @param grantType always {@link #GRANT_TYPE_REFRESH_TOKEN}
+     * @param refreshToken the refresh token
+     * @return retrofit's Call to get a response
+     */
+    @FormUrlEncoded
+    @POST("access_token")
+    Call<SigninResponse> refreshAuthToken(@Field("grant_type") String grantType,
+                                          @Field("refresh_token") String refreshToken);
 }

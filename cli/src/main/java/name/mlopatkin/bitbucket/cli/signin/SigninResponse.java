@@ -26,11 +26,19 @@ class SigninResponse {
     @SerializedName("access_token")
     private final String mAccessToken;
 
-    public SigninResponse(String accessToken) {
+    @SerializedName("refresh_token")
+    private final String mRefreshToken;
+
+    public SigninResponse(String accessToken, String refreshToken) {
         mAccessToken = accessToken;
+        mRefreshToken = refreshToken;
     }
 
     public String getAccessToken() {
         return mAccessToken;
+    }
+
+    public String getRefreshToken() {
+        return mRefreshToken;
     }
 }

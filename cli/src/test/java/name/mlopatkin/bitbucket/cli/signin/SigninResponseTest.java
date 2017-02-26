@@ -24,6 +24,7 @@ import org.junit.Test;
 
 public class SigninResponseTest {
     private static final String SOME_ACCESS_TOKEN = "SomeBase64EncodedToken";
+    private static final String SOME_REFRESH_TOKEN = "SomeRefreshToken";
 
     private final Gson mGson = new Gson();
 
@@ -33,11 +34,12 @@ public class SigninResponseTest {
         obj.addProperty("access_token", SOME_ACCESS_TOKEN);
         obj.addProperty("scopes", "repository:write");
         obj.addProperty("expires_in", 3600);
-        obj.addProperty("refresh_token", "short_random");
+        obj.addProperty("refresh_token", SOME_REFRESH_TOKEN);
         obj.addProperty("token_type", "bearer");
 
         SigninResponse parsed = mGson.fromJson(obj, SigninResponse.class);
 
         Assert.assertEquals(SOME_ACCESS_TOKEN, parsed.getAccessToken());
+        Assert.assertEquals(SOME_REFRESH_TOKEN, parsed.getRefreshToken());
     }
 }
