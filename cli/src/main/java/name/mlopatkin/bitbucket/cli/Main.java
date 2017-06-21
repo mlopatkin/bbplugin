@@ -16,23 +16,17 @@
 
 package name.mlopatkin.bitbucket.cli;
 
-import name.mlopatkin.bitbucket.cli.signin.SigninFlow;
-
-import java.util.Scanner;
+import name.mlopatkin.bitbucket.api.Bitbucket;
+import name.mlopatkin.bitbucket.api.RequestAuthenticator;
 
 public class Main {
     private static final String CLIENT_ID = "????";
 
     public static void main(String[] args) throws Exception {
-        System.out
-                .printf("Open https://bitbucket" +
-                                ".org/site/oauth2/authorize?client_id=%s&response_type=code in " +
-                                "your browser and type in the code:",
-                        CLIENT_ID);
-        String code = new Scanner(System.in).next().trim();
-
-        SigninFlow signinFlow = new SigninFlow(CLIENT_ID, "????");
-
-        System.out.println(signinFlow.getAccessTokenForCode(code));
+        try (Bitbucket bb = new Bitbucket(
+                RequestAuthenticator.createForApplicationPassword("mlopatkin",
+                                                                  "36yP8VWnjWJ8UkTHzUMD"))) {
+            System.out.println(bb.getCurrentUser().get().getUsername());
+        }
     }
 }

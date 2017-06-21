@@ -1,0 +1,73 @@
+/*
+ * Copyright 2017 Mikhail Lopatkin
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package name.mlopatkin.bitbucket.api;
+
+import name.mlopatkin.bitbucket.api.rest.UsersEndpoint;
+import okhttp3.OkHttpClient;
+import retrofit2.Retrofit;
+import retrofit2.adapter.java8.Java8CallAdapterFactory;
+import retrofit2.converter.gson.GsonConverterFactory;
+
+import java.util.concurrent.CompletableFuture;
+
+/**
+ * Main entry point for the Bitbucket API.
+ * <p>
+ * This class allocates resources to serve network requests and therefore has to be explicitly
+ * closed when not needed. Note that doing so will invalidate all objects retrieved via this class.
+ */
+public class Bitbucket implements AutoCloseable {
+    private static final String API_ENDPOINT = "https://api.bitbucket.org/2.0/";
+
+    private final Retrofit mRetrofit;
+    private final OkHttpClient mHttpClient;
+
+    public Bitbucket(RequestAuthenticator authenticator) {
+        mHttpClient = new OkHttpClient.Builder()
+                .addInterceptor(authenticator)
+                .build();
+
+        mRetrofit = new Retrofit.Builder()
+                .baseUrl(API_ENDPOINT)
+                .client(mHttpClient)
+                .addConverterFactory(GsonConverterFactory.create())
+                .addCallAdapterFactory(Java8CallAdapterFactory.create())
+                .build();
+    }
+
+    /**
+     * Asynchronously retrieves the current logged in user.
+     *
+     * @return the completable future that will deliver the User object
+     */
+    public CompletableFuture<User> getCurrentUser() {
+        UsersEndpoint users = mRetrofit.create(UsersEndpoint.class);
+        return users.getCurrentUser().thenApply(
+                userInfo -> new User() {
+                    @Override
+                    public String getUsername() {
+                        return userInfo.getUsername();
+                    }
+                }
+        );
+    }
+
+    @Override
+    public void close() {
+        mHttpClient.dispatcher().executorService().shutdown();
+    }
+}

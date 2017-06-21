@@ -14,9 +14,18 @@
  * limitations under the License.
  */
 
-package name.mlopatkin.bitbucket.cli;
+package name.mlopatkin.bitbucket.api.rest;
 
-import name.mlopatkin.bitbucket.api.Client;
+import retrofit2.http.GET;
+import retrofit2.http.Path;
+import retrofit2.http.Url;
 
-public class CliClient implements Client {
+import java.util.concurrent.CompletableFuture;
+
+public interface RepositoryEndpoint {
+    @GET("repositories/{user}")
+    CompletableFuture<PaginatedList<Repository>> getRepos(@Path("user") String username);
+
+    @GET
+    CompletableFuture<PaginatedList<Repository>> getOtherPage(@Url String pageUrl);
 }

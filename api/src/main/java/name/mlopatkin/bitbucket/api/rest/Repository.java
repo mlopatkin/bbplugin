@@ -14,31 +14,27 @@
  * limitations under the License.
  */
 
-package name.mlopatkin.bitbucket.cli.signin;
+package name.mlopatkin.bitbucket.api.rest;
 
 import com.google.gson.annotations.SerializedName;
 
-/**
- * Response of the https://bitbucket.org/site/oauth2/access_token with
- * grant_type=authorization_code.
- */
-class SigninResponse {
-    @SerializedName("access_token")
-    private final String mAccessToken;
+public class Repository {
+    @SerializedName("name")
+    private String mName;
 
-    @SerializedName("refresh_token")
-    private final String mRefreshToken;
+    @SerializedName("description")
+    private String mDescription;
 
-    public SigninResponse(String accessToken, String refreshToken) {
-        mAccessToken = accessToken;
-        mRefreshToken = refreshToken;
+    public String getName() {
+        return mName;
     }
 
-    public String getAccessToken() {
-        return mAccessToken;
+    public String getDescription() {
+        return mDescription;
     }
 
-    public String getRefreshToken() {
-        return mRefreshToken;
+    @Override
+    public String toString() {
+        return "Repository [name=" + mName + "]";
     }
 }

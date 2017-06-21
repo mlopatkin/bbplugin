@@ -16,5 +16,12 @@
 
 package name.mlopatkin.bitbucket.api;
 
-public interface Client {
+/**
+ * The class represents a user account on Bitbucket.
+ */
+public interface User {
+    /**
+     * @return a username
+     */
+    String getUsername();
 }
