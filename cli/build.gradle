@@ -20,6 +20,8 @@ mainClassName = "name.mlopatkin.bitbucket.cli.Main"
 
 dependencies {
     compile project(':api')
+
+    compile group: 'args4j', name: 'args4j', version: '2.33'
 }
 
 run {

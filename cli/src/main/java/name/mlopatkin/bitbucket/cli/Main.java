@@ -19,13 +19,20 @@ package name.mlopatkin.bitbucket.cli;
 import name.mlopatkin.bitbucket.api.Bitbucket;
 import name.mlopatkin.bitbucket.api.RequestAuthenticator;
 
-public class Main {
-    private static final String CLIENT_ID = "????";
+import java.util.Optional;
 
+public class Main {
     public static void main(String[] args) throws Exception {
+        Optional<Configuration> configurationOpt = Configuration.fromCommandLine(args);
+        if (!configurationOpt.isPresent()) {
+            System.exit(-1);
+        }
+        Configuration configuration = configurationOpt.get();
+
         try (Bitbucket bb = new Bitbucket(
-                RequestAuthenticator.createForApplicationPassword("mlopatkin",
-                                                                  "36yP8VWnjWJ8UkTHzUMD"))) {
+                RequestAuthenticator.createForApplicationPassword(configuration.getUsername(),
+                                                                  configuration
+                                                                          .getAppPassword()))) {
             System.out.println(bb.getCurrentUser().get().getUsername());
         }
     }
