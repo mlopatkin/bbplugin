@@ -16,16 +16,26 @@
 
 package name.mlopatkin.bitbucket.api.rest;
 
+import okhttp3.MultipartBody;
 import retrofit2.http.GET;
+import retrofit2.http.Multipart;
+import retrofit2.http.POST;
+import retrofit2.http.Part;
 import retrofit2.http.Path;
 import retrofit2.http.Url;
 
 import java.util.concurrent.CompletableFuture;
 
 public interface RepositoryEndpoint {
-    @GET("repositories/{user}")
-    CompletableFuture<PaginatedList<Repository>> getRepos(@Path("user") String username);
+    @GET("repositories/{username}")
+    CompletableFuture<PaginatedList<Repository>> getRepos(@Path("username") String username);
 
     @GET
     CompletableFuture<PaginatedList<Repository>> getOtherPage(@Url String pageUrl);
+
+    @Multipart
+    @POST("repositories/{username}/{repo_slug}/downloads")
+    CompletableFuture<Void> createDownload(@Path("username") String username,
+                                           @Path("repo_slug") String repository,
+                                           @Part MultipartBody.Part file);
 }

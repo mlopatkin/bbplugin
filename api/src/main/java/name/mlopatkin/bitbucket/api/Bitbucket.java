@@ -16,6 +16,7 @@
 
 package name.mlopatkin.bitbucket.api;
 
+import name.mlopatkin.bitbucket.api.rest.RepositoryEndpoint;
 import name.mlopatkin.bitbucket.api.rest.UsersEndpoint;
 import okhttp3.OkHttpClient;
 import retrofit2.Retrofit;
@@ -64,6 +65,21 @@ public class Bitbucket implements AutoCloseable {
                     }
                 }
         );
+    }
+
+    /**
+     * Creates a handle object to access a repository on Bitbucket. Note that a valid {@link
+     * Repository} object will be returned even if the repository with this username/repositoryName
+     * doesn't exists on Bitbucket or authenticated account has no access to it. In such case most
+     * methods of the returned objects will result in exception.
+     *
+     * @param username the username/teamname of the owner
+     * @param repositoryName the name of the repository
+     * @return the repository object
+     */
+    public Repository getRepository(String username, String repositoryName) {
+        return new RepositoryImpl(
+                mRetrofit.create(RepositoryEndpoint.class), username, repositoryName);
     }
 
     @Override
