@@ -37,8 +37,7 @@ public class Main {
         try (Bitbucket bb = new Bitbucket(
                 RequestAuthenticator.createForApplicationPassword(configuration.getUsername(),
                         configuration.getAppPassword()))) {
-            bb.getRepository(configuration.getUsername(),
-                    configuration.getRepo());
+            configuration.getCommand().execute(bb, configuration);
         }
     }
 }

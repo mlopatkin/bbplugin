@@ -16,9 +16,13 @@
 
 package name.mlopatkin.bitbucket.cli;
 
+import org.kohsuke.args4j.Argument;
 import org.kohsuke.args4j.CmdLineException;
 import org.kohsuke.args4j.CmdLineParser;
 import org.kohsuke.args4j.Option;
+import org.kohsuke.args4j.spi.SubCommand;
+import org.kohsuke.args4j.spi.SubCommandHandler;
+import org.kohsuke.args4j.spi.SubCommands;
 
 import java.util.Optional;
 
@@ -34,6 +38,10 @@ public class Configuration {
 
     @Option(name = "-r", usage = "repository name", required = true)
     private String mRepo;
+
+    @Argument(required = true, handler = SubCommandHandler.class)
+    @SubCommands({@SubCommand(name = "upload", impl = UploadCommand.class)})
+    private Command mCommand;
 
     private Configuration() {
     }
@@ -52,6 +60,7 @@ public class Configuration {
             parser.parseArgument(args);
             return Optional.of(configuration);
         } catch (CmdLineException e) {
+            System.err.println(e.getMessage());
             parser.printUsage(System.err);
             return Optional.empty();
         }
@@ -67,5 +76,9 @@ public class Configuration {
 
     public String getRepo() {
         return mRepo;
+    }
+
+    public Command getCommand() {
+        return mCommand;
     }
 }
