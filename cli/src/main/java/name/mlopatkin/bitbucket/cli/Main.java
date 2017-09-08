@@ -21,7 +21,12 @@ import name.mlopatkin.bitbucket.api.RequestAuthenticator;
 
 import java.util.Optional;
 
+/**
+ * Command-line interface to access Bitbucket API. Mostly used for testing library and playing with
+ * API.
+ */
 public class Main {
+    /** Application entry point, */
     public static void main(String[] args) throws Exception {
         Optional<Configuration> configurationOpt = Configuration.fromCommandLine(args);
         if (!configurationOpt.isPresent()) {
@@ -31,9 +36,9 @@ public class Main {
 
         try (Bitbucket bb = new Bitbucket(
                 RequestAuthenticator.createForApplicationPassword(configuration.getUsername(),
-                                                                  configuration
-                                                                          .getAppPassword()))) {
-            System.out.println(bb.getCurrentUser().get().getUsername());
+                        configuration.getAppPassword()))) {
+            bb.getRepository(configuration.getUsername(),
+                    configuration.getRepo());
         }
     }
 }

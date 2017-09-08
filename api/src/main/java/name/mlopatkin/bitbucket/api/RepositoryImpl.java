@@ -16,10 +16,11 @@
 
 package name.mlopatkin.bitbucket.api;
 
-import name.mlopatkin.bitbucket.api.rest.RepositoryEndpoint;
 import okhttp3.MediaType;
 import okhttp3.MultipartBody;
 import okhttp3.RequestBody;
+
+import name.mlopatkin.bitbucket.api.rest.RepositoryEndpoint;
 
 import java.io.File;
 import java.util.concurrent.CompletableFuture;

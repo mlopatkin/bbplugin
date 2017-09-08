@@ -22,6 +22,9 @@ import org.kohsuke.args4j.Option;
 
 import java.util.Optional;
 
+/**
+ * Command-line configuration.
+ */
 public class Configuration {
     @Option(name = "-u", usage = "username", required = true)
     private String mUsername;
@@ -29,8 +32,19 @@ public class Configuration {
     @Option(name = "-p", usage = "password", required = true)
     private String mAppPassword;
 
-    private Configuration() {}
+    @Option(name = "-r", usage = "repository name", required = true)
+    private String mRepo;
 
+    private Configuration() {
+    }
+
+    /**
+     * Creates Configuration from command-line arguments. If the arguments are invalid the method
+     * prints usage info on stderr and returns empty Optional.
+     *
+     * @param args the command-line arguments
+     * @return the configuration or empty optional if arguments are invalid
+     */
     public static Optional<Configuration> fromCommandLine(String[] args) {
         Configuration configuration = new Configuration();
         CmdLineParser parser = new CmdLineParser(configuration);
@@ -49,5 +63,9 @@ public class Configuration {
 
     public String getAppPassword() {
         return mAppPassword;
+    }
+
+    public String getRepo() {
+        return mRepo;
     }
 }

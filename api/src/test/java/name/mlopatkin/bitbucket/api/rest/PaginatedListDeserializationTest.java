@@ -16,16 +16,15 @@
 
 package name.mlopatkin.bitbucket.api.rest;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNull;
+
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
-
 import org.junit.Test;
 
 import java.util.Arrays;
 import java.util.Collections;
-
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNull;
 
 public class PaginatedListDeserializationTest {
     private final Gson mGson = new Gson();
@@ -37,17 +36,17 @@ public class PaginatedListDeserializationTest {
     @Test
     public void testParsingFullResponse() throws Exception {
         PaginatedList<String> list = mGson.fromJson(
-                "{" +
-                        "\"size\": 5421," +
-                        "\"page\": 2," +
-                        "\"next\": \"https://api.bitbucket" +
-                        ".org/2.0/repositories/pypy/pypy/commits?page=3\"," +
-                        "\"previous\": \"https://api.bitbucket" +
-                        ".org/2.0/repositories/pypy/pypy/commits?page=1\"," +
-                        " \"values\": [" +
-                        "    \"Hello World\"," +
-                        "    \"Send Me A Sign\"" +
-                        "]}",
+                "{"
+                        + "\"size\": 5421,"
+                        + "\"page\": 2,"
+                        + "\"next\": \"https://api.bitbucket"
+                        + ".org/2.0/repositories/pypy/pypy/commits?page=3\","
+                        + "\"previous\": \"https://api.bitbucket"
+                        + ".org/2.0/repositories/pypy/pypy/commits?page=1\","
+                        + " \"values\": ["
+                        + "    \"Hello World\","
+                        + "    \"Send Me A Sign\""
+                        + "]}",
                 mTypeToken.getType());
 
         assertEquals(

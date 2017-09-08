@@ -16,14 +16,12 @@
 
 package name.mlopatkin.bitbucket.api;
 
-import name.mlopatkin.bitbucket.api.rest.RepositoryEndpoint;
-import name.mlopatkin.bitbucket.api.rest.UsersEndpoint;
 import okhttp3.OkHttpClient;
 import retrofit2.Retrofit;
 import retrofit2.adapter.java8.Java8CallAdapterFactory;
 import retrofit2.converter.gson.GsonConverterFactory;
 
-import java.util.concurrent.CompletableFuture;
+import name.mlopatkin.bitbucket.api.rest.RepositoryEndpoint;
 
 /**
  * Main entry point for the Bitbucket API.
@@ -37,6 +35,12 @@ public class Bitbucket implements AutoCloseable {
     private final Retrofit mRetrofit;
     private final OkHttpClient mHttpClient;
 
+    /**
+     * Constructs an instance of Bitbucket API Facade with a given authenticator. The
+     * authenticator is used to sign requests.
+     *
+     * @param authenticator the authenticator
+     */
     public Bitbucket(RequestAuthenticator authenticator) {
         mHttpClient = new OkHttpClient.Builder()
                 .addInterceptor(authenticator)
@@ -48,23 +52,6 @@ public class Bitbucket implements AutoCloseable {
                 .addConverterFactory(GsonConverterFactory.create())
                 .addCallAdapterFactory(Java8CallAdapterFactory.create())
                 .build();
-    }
-
-    /**
-     * Asynchronously retrieves the current logged in user.
-     *
-     * @return the completable future that will deliver the User object
-     */
-    public CompletableFuture<User> getCurrentUser() {
-        UsersEndpoint users = mRetrofit.create(UsersEndpoint.class);
-        return users.getCurrentUser().thenApply(
-                userInfo -> new User() {
-                    @Override
-                    public String getUsername() {
-                        return userInfo.getUsername();
-                    }
-                }
-        );
     }
 
     /**
