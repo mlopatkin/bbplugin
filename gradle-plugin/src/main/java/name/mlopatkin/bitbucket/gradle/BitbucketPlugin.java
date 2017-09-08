@@ -22,8 +22,10 @@ import org.gradle.api.Project;
 /**
  * Plugin to interact with Bitbucket Cloud API from a Gradle build.
  */
-public class BitbucketPlugin implements Plugin<Project> {
+@SuppressWarnings("unused")
+class BitbucketPlugin implements Plugin<Project> {
     @Override
     public void apply(Project project) {
+        project.getTasks().create("bitbucketUpload", UploadTask.class);
     }
 }
