@@ -19,6 +19,8 @@ plugins {
 
 dependencies {
     compile project(':api')
+
+    testCompile 'com.github.tomakehurst:wiremock:2.8.0'
 }
 
 gradlePlugin {

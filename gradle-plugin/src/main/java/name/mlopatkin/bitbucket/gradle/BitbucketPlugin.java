@@ -16,6 +16,7 @@
 
 package name.mlopatkin.bitbucket.gradle;
 
+import org.gradle.BuildResult;
 import org.gradle.api.Plugin;
 import org.gradle.api.Project;
 
@@ -24,8 +25,29 @@ import org.gradle.api.Project;
  */
 @SuppressWarnings("unused")
 class BitbucketPlugin implements Plugin<Project> {
+    private BitbucketInitializer mBitbucketInitializer;
+
     @Override
     public void apply(Project project) {
-        project.getTasks().create("bitbucketUpload", UploadTask.class);
+        BitbucketPluginExtension extension = project.getExtensions().create(
+                BitbucketPluginExtension.PLUGIN_EXT_NAME,
+                BitbucketPluginExtension.class, project);
+
+        mBitbucketInitializer = new BitbucketInitializer(extension.getBitbucketApiUrlProvider(),
+                extension.getUsernameProvider(), extension.getApplicationPasswordProvider());
+
+        UploadTask uploadTask = project.getTasks().create(UploadTask.UPLOAD_TASK_NAME,
+                UploadTask.class);
+
+        uploadTask.setUsernameProvider(extension.getUsernameProvider());
+        uploadTask.setRepositoryProvider(extension.getRepositoryProvider());
+
+        uploadTask.setBitbucket(project.provider(mBitbucketInitializer));
+
+        project.getGradle().buildFinished(this::cleanup);
+    }
+
+    private void cleanup(BuildResult buildResult) {
+        mBitbucketInitializer.close();
     }
 }

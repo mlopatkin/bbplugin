@@ -30,7 +30,8 @@ import name.mlopatkin.bitbucket.api.rest.RepositoryEndpoint;
  * closed when not needed. Note that doing so will invalidate all objects retrieved via this class.
  */
 public class Bitbucket implements AutoCloseable {
-    private static final String API_ENDPOINT = "https://api.bitbucket.org/2.0/";
+    /** Default Bitbucket's API endpoint */
+    public static final String API_ENDPOINT = "https://api.bitbucket.org/2.0/";
 
     private final Retrofit mRetrofit;
     private final OkHttpClient mHttpClient;
@@ -42,12 +43,28 @@ public class Bitbucket implements AutoCloseable {
      * @param authenticator the authenticator
      */
     public Bitbucket(RequestAuthenticator authenticator) {
+        this(authenticator, API_ENDPOINT);
+    }
+
+    /**
+     * Constructs an instance of Bitbucket API Facade with a given authenticator and a specified API
+     * endpoint. The
+     * authenticator is used to sign requests. The provided API endpoint overrides default
+     * Bitbucket's API url (https://api.bitbucket.org/2.0/).
+     *
+     * This constructor can be used for functional testing with test servers or for proxying
+     * requests.
+     *
+     * @param authenticator the authenticator
+     * @param apiEndpoint the API endpoint URL
+     */
+    public Bitbucket(RequestAuthenticator authenticator, String apiEndpoint) {
         mHttpClient = new OkHttpClient.Builder()
                 .addInterceptor(authenticator)
                 .build();
 
         mRetrofit = new Retrofit.Builder()
-                .baseUrl(API_ENDPOINT)
+                .baseUrl(apiEndpoint)
                 .client(mHttpClient)
                 .addConverterFactory(GsonConverterFactory.create())
                 .addCallAdapterFactory(Java8CallAdapterFactory.create())

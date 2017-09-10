@@ -17,16 +17,75 @@
 package name.mlopatkin.bitbucket.gradle;
 
 import org.gradle.api.DefaultTask;
+import org.gradle.api.provider.PropertyState;
+import org.gradle.api.provider.Provider;
+import org.gradle.api.tasks.Input;
+import org.gradle.api.tasks.InputFile;
 import org.gradle.api.tasks.TaskAction;
 
+import name.mlopatkin.bitbucket.api.Bitbucket;
+
+import java.io.File;
+import java.util.concurrent.ExecutionException;
+
 class UploadTask extends DefaultTask {
-    public String repository;
+    public static final String UPLOAD_TASK_NAME = "bitbucketUpload";
+
+    private final PropertyState<String> mUsername;
+    private final PropertyState<String> mRepository;
+
+    private Provider<Bitbucket> mBitbucket;
+
+    private File mFileToUpload;
 
     public UploadTask() {
+        mRepository = getProject().property(String.class);
+        mUsername = getProject().property(String.class);
+    }
+
+    void setBitbucket(Provider<Bitbucket> bitbucket) {
+        mBitbucket = bitbucket;
+    }
+
+    @Input
+    public String getRepository() {
+        return mRepository.get();
+    }
+
+    public void setRepository(String repo) {
+        mRepository.set(repo);
+    }
+
+    void setRepositoryProvider(Provider<String> repo) {
+        mRepository.set(repo);
+    }
+
+    public String getUsername() {
+        return mUsername.get();
+    }
+
+    @Input
+    public void setUsername(String username) {
+        mUsername.set(username);
+    }
+
+    void setUsernameProvider(Provider<String> usernameProvider) {
+        mUsername.set(usernameProvider);
+    }
+
+    @InputFile
+    public File getFileToUpload() {
+        return mFileToUpload;
+    }
+
+    public void setFileToUpload(File fileToUpload) {
+        mFileToUpload = fileToUpload;
     }
 
     @TaskAction
-    public void action() {
-        System.out.println(repository);
+    public void action() throws ExecutionException, InterruptedException {
+        mBitbucket.get().getRepository(mUsername.get(), mRepository.get()).addDownloadFromFile(
+                mFileToUpload).get();
     }
 }
+
