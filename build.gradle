@@ -50,10 +50,16 @@ subprojects {
         configFile = rootProject.file('config/checkstyle/checkstyle.xml')
     }
 
+    task sourcesJar(type: Jar) {
+        from sourceSets.main.allSource
+        classifier = 'sources'
+    }
+
     publishing {
         publications {
             bbpluginPublication(MavenPublication) {
                 from components.java
+                artifact sourcesJar
             }
         }
     }
