@@ -31,7 +31,7 @@ class BitbucketPlugin implements Plugin<Project> {
     public void apply(Project project) {
         BitbucketPluginExtension extension = project.getExtensions().create(
                 BitbucketPluginExtension.PLUGIN_EXT_NAME,
-                BitbucketPluginExtension.class, project);
+                BitbucketPluginExtension.class, project.getObjects());
 
         mBitbucketInitializer = new BitbucketInitializer(extension.getBitbucketApiUrlProvider(),
                 extension.getUsernameProvider(), extension.getApplicationPasswordProvider());

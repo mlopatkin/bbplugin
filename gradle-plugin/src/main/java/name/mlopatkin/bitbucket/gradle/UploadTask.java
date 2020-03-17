@@ -17,7 +17,7 @@
 package name.mlopatkin.bitbucket.gradle;
 
 import org.gradle.api.DefaultTask;
-import org.gradle.api.provider.PropertyState;
+import org.gradle.api.provider.Property;
 import org.gradle.api.provider.Provider;
 import org.gradle.api.tasks.Input;
 import org.gradle.api.tasks.InputFile;
@@ -31,16 +31,16 @@ import java.util.concurrent.ExecutionException;
 class UploadTask extends DefaultTask {
     public static final String UPLOAD_TASK_NAME = "bitbucketUpload";
 
-    private final PropertyState<String> mUsername;
-    private final PropertyState<String> mRepository;
+    private final Property<String> mUsername;
+    private final Property<String> mRepository;
 
     private Provider<Bitbucket> mBitbucket;
 
     private File mFileToUpload;
 
     public UploadTask() {
-        mRepository = getProject().property(String.class);
-        mUsername = getProject().property(String.class);
+        mRepository = getProject().getObjects().property(String.class);
+        mUsername = getProject().getObjects().property(String.class);
     }
 
     void setBitbucket(Provider<Bitbucket> bitbucket) {

@@ -16,13 +16,14 @@
 
 package name.mlopatkin.bitbucket.gradle;
 
-import org.gradle.api.Project;
-import org.gradle.api.provider.PropertyState;
+import org.gradle.api.model.ObjectFactory;
+import org.gradle.api.provider.Property;
 import org.gradle.api.provider.Provider;
 
 import name.mlopatkin.bitbucket.api.Bitbucket;
 
 import javax.inject.Inject;
+
 
 /**
  * Global bitbucket plugin configuration.
@@ -30,18 +31,18 @@ import javax.inject.Inject;
 public class BitbucketPluginExtension {
     public static final String PLUGIN_EXT_NAME = "bitbucket";
 
-    private final PropertyState<String> mRepository;
-    private final PropertyState<String> mUsername;
-    private final PropertyState<String> mApplicationPassword;
-    private final PropertyState<String> mBitbucketApiUrl;
+    private final Property<String> mRepository;
+    private final Property<String> mUsername;
+    private final Property<String> mApplicationPassword;
+    private final Property<String> mBitbucketApiUrl;
 
     /** Constructor for Gradle to use. Do not call directly. */
     @Inject
-    public BitbucketPluginExtension(Project project) {
-        mRepository = project.property(String.class);
-        mUsername = project.property(String.class);
-        mApplicationPassword = project.property(String.class);
-        mBitbucketApiUrl = project.property(String.class);
+    public BitbucketPluginExtension(ObjectFactory factory) {
+        mRepository = factory.property(String.class);
+        mUsername = factory.property(String.class);
+        mApplicationPassword = factory.property(String.class);
+        mBitbucketApiUrl = factory.property(String.class);
         mBitbucketApiUrl.set(Bitbucket.API_ENDPOINT);
     }
 
