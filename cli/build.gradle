@@ -27,3 +27,11 @@ dependencies {
 run {
     standardInput = System.in
 }
+
+publishing {
+    publications {
+        pluginMaven(MavenPublication) {
+            from components.java
+        }
+    }
+}
