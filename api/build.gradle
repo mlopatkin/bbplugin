@@ -24,11 +24,3 @@ dependencies {
 
     compile 'com.squareup.okhttp3:logging-interceptor:3.6.0'
 }
-
-publishing {
-    publications {
-        pluginMaven(MavenPublication) {
-            from components.java
-         }
-    }
-}
