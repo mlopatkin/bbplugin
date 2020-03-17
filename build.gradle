@@ -31,7 +31,7 @@ apply plugin: 'checkstyle'
 
 subprojects {
     group 'name.mlopatkin.bitbucket'
-    version '0.2'
+    version '0.3'
 
     repositories {
         jcenter()
@@ -57,8 +57,7 @@ subprojects {
 
     publishing {
         publications {
-            bbpluginPublication(MavenPublication) {
-                from components.java
+            pluginMaven(MavenPublication) {
                 artifact sourcesJar
             }
         }
@@ -68,7 +67,7 @@ subprojects {
         user = project.hasProperty('bintray.user') ? project.property('bintray.user') : System.getenv('BINTRAY_USER')
         key = project.hasProperty('bintray.apiKey') ? project.property('bintray.apiKey') : System.getenv('BINTRAY_API_KEY')
 
-        publications = ['bbpluginPublication']
+        publications = ['pluginMaven']
         pkg {
             repo = 'bitbucket-plugin'
             name = project.name
