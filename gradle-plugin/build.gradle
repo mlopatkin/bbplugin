@@ -33,3 +33,7 @@ gradlePlugin {
         }
     }
 }
+
+bintray {
+    publications = ['bbpluginPublication', 'bitbucketPluginPluginMarkerMaven']
+}
