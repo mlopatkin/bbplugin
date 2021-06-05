@@ -16,16 +16,12 @@
 
 buildscript {
     repositories {
-        jcenter()
-    }
-
-    dependencies {
-        classpath 'com.jfrog.bintray.gradle:gradle-bintray-plugin:1.8.4'
+        mavenCentral()
     }
 }
 
 plugins {
-    id "com.github.hierynomus.license" version "0.14.0"
+    id "com.github.hierynomus.license" version "0.16.1"
 }
 apply plugin: 'checkstyle'
 
@@ -34,14 +30,12 @@ subprojects {
     version '0.4-SNAPSHOT'
 
     repositories {
-        jcenter()
+        mavenCentral()
     }
 
     apply plugin: 'java'
     apply plugin: 'checkstyle'
-    apply plugin: 'maven'
     apply plugin: 'maven-publish'
-    apply plugin: 'com.jfrog.bintray'
 
     sourceCompatibility = 1.8
 
@@ -64,24 +58,11 @@ subprojects {
         }
     }
 
-    bintray {
-        user = project.hasProperty('bintray.user') ? project.property('bintray.user') : System.getenv('BINTRAY_USER')
-        key = project.hasProperty('bintray.apiKey') ? project.property('bintray.apiKey') : System.getenv('BINTRAY_API_KEY')
-
-        publications = ['bbpluginPublication']
-        pkg {
-            repo = 'bitbucket-plugin'
-            name = project.name
-            licenses = ['Apache-2.0']
-            vcsUrl = 'https://bitbucket.org/mlopatkin/bitbucket-plugin.git'
-            websiteUrl = 'https://bitbucket.org/mlopatkin/bitbucket-plugin'
-            version {
-                name = project.version
-            }
-        }
-    }
-
     dependencies {
-        testCompile group: 'junit', name: 'junit', version: '4.11'
+        testImplementation group: 'junit', name: 'junit', version: '4.11'
     }
+}
+
+tasks.named('wrapper') {
+    distributionType = Wrapper.DistributionType.ALL
 }

@@ -18,11 +18,11 @@ plugins {
 }
 
 dependencies {
-    compile project(':api')
+    implementation project(':api')
 
-    compile gradleApi()
+    implementation gradleApi()
 
-    testCompile 'com.github.tomakehurst:wiremock:2.8.0'
+    testImplementation 'com.github.tomakehurst:wiremock:2.8.0'
 }
 
 gradlePlugin {
@@ -32,8 +32,4 @@ gradlePlugin {
             implementationClass = 'name.mlopatkin.bitbucket.gradle.BitbucketPlugin'
         }
     }
-}
-
-bintray {
-    publications = ['bbpluginPublication', 'bitbucketPluginPluginMarkerMaven']
 }

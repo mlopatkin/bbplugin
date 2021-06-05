@@ -8,7 +8,7 @@ https://cs.chromium.org/codesearch/f/chromium/src/tools/android/checkstyle/chrom
     <property name="severity" value="warning"/>
     <property name="charset" value="UTF-8"/>
     <module name="SuppressionFilter">
-        <property name="file" value="config\checkstyle\suppressions.xml"/>
+        <property name="file" value="${config_loc}/suppressions.xml"/>
         <property name="optional" value="false"/>
     </module>
     <module name="TreeWalker">

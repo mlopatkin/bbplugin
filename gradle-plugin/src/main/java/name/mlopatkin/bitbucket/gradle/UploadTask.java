@@ -60,11 +60,11 @@ class UploadTask extends DefaultTask {
         mRepository.set(repo);
     }
 
+    @Input
     public String getUsername() {
         return mUsername.get();
     }
 
-    @Input
     public void setUsername(String username) {
         mUsername.set(username);
     }
