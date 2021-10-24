@@ -23,45 +23,6 @@ buildscript {
 plugins {
     id "com.github.hierynomus.license" version "0.16.1"
 }
-apply plugin: 'checkstyle'
-
-subprojects {
-    group 'name.mlopatkin.bitbucket'
-    version '0.4-SNAPSHOT'
-
-    repositories {
-        mavenCentral()
-    }
-
-    apply plugin: 'java'
-    apply plugin: 'checkstyle'
-    apply plugin: 'maven-publish'
-
-    sourceCompatibility = 1.8
-
-    checkstyle {
-        toolVersion = '8.2'
-        configFile = rootProject.file('config/checkstyle/checkstyle.xml')
-    }
-
-    task sourcesJar(type: Jar) {
-        from sourceSets.main.allSource
-        classifier = 'sources'
-    }
-
-    publishing {
-        publications {
-            bbpluginPublication(MavenPublication) {
-                from components.java
-                artifact sourcesJar
-            }
-        }
-    }
-
-    dependencies {
-        testImplementation group: 'junit', name: 'junit', version: '4.11'
-    }
-}
 
 tasks.named('wrapper') {
     distributionType = Wrapper.DistributionType.ALL

@@ -14,7 +14,10 @@
  * limitations under the License.
  */
 
-apply plugin: 'application'
+plugins {
+    id "bbplugin.common"
+    id "application"
+}
 
 mainClassName = "name.mlopatkin.bitbucket.cli.Main"
 

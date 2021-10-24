@@ -1,5 +1,5 @@
 /*
- * Copyright 2017 Mikhail Lopatkin
+ * Copyright 2021 Mikhail Lopatkin
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,15 +15,15 @@
  */
 
 plugins {
-    id 'java-library'
+    `java-library`
+    id("bbplugin.common")
+    id("bbplugin.publish-common")
 }
 
-def retrofitVersion = '2.2.0'
-
-dependencies {
-    implementation "com.squareup.retrofit2:retrofit:${retrofitVersion}"
-    implementation "com.squareup.retrofit2:converter-gson:${retrofitVersion}"
-    implementation "com.squareup.retrofit2:adapter-java8:${retrofitVersion}"
-
-    api 'com.squareup.okhttp3:logging-interceptor:3.6.0'
+publishing {
+    publications {
+        create<MavenPublication>("bbpluginPublication") {
+            from(components["java"])
+        }
+    }
 }
