@@ -15,18 +15,20 @@
  */
 
 plugins {
-    id "bbplugin.common"
-    id "application"
+    id("bbplugin.common")
+    application
 }
-
-mainClassName = "name.mlopatkin.bitbucket.cli.Main"
 
 dependencies {
-    implementation project(':api')
+    implementation(project(":api"))
 
-    implementation group: 'args4j', name: 'args4j', version: '2.33'
+    implementation("args4j:args4j:2.33")
 }
 
-run {
-    standardInput = System.in
+application {
+    mainClass.set("name.mlopatkin.bitbucket.cli.Main")
+}
+
+tasks.run.configure {
+    standardInput = System.`in`
 }
