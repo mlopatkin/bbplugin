@@ -13,24 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 plugins {
-    id "bbplugin.plugin"
-    id "bbplugin.unit-tests"
-}
-
-dependencies {
-    implementation project(':api')
-
-    implementation gradleApi()
-
-    testImplementation 'com.github.tomakehurst:wiremock:2.8.0'
-}
-
-gradlePlugin {
-    plugins {
-        bitbucketPlugin {
-            id = 'name.mlopatkin.bitbucket'
-            implementationClass = 'name.mlopatkin.bitbucket.gradle.BitbucketPlugin'
-        }
-    }
+    id("com.github.hierynomus.license") version "0.16.1"
 }

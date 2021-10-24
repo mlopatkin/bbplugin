@@ -1,7 +1,0 @@
-includeBuild('build-logic')
-
-include 'api'
-include 'cli'
-include 'gradle-plugin'
-
-rootProject.name = 'bbplugin'

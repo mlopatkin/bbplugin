@@ -1,5 +1,5 @@
 /*
- * Copyright 2017 Mikhail Lopatkin
+ * Copyright 2021 Mikhail Lopatkin
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,16 +14,12 @@
  * limitations under the License.
  */
 
-buildscript {
-    repositories {
-        mavenCentral()
-    }
+pluginManagement {
+    includeBuild("build-logic")
 }
 
-plugins {
-    id "com.github.hierynomus.license" version "0.16.1"
-}
+include("api")
+include("cli")
+include("gradle-plugin")
 
-tasks.named('wrapper') {
-    distributionType = Wrapper.DistributionType.ALL
-}
+rootProject.name = "bbplugin"
