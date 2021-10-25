@@ -19,12 +19,10 @@ plugins {
     id("bbplugin.unit-tests")
 }
 
-val retrofitVersion = "2.2.0"
-
 dependencies {
-    implementation("com.squareup.retrofit2:retrofit:${retrofitVersion}")
-    implementation("com.squareup.retrofit2:converter-gson:${retrofitVersion}")
-    implementation("com.squareup.retrofit2:adapter-java8:${retrofitVersion}")
+    implementation(libs.retrofit.core)
+    implementation(libs.retrofit.adapter.java8)
+    implementation(libs.retrofit.converter.gson)
 
-    api("com.squareup.okhttp3:logging-interceptor:3.6.0")
+    api(libs.okhttp.loggingInterceptor)
 }

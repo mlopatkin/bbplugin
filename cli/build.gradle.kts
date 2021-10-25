@@ -22,7 +22,7 @@ plugins {
 dependencies {
     implementation(project(":api"))
 
-    implementation("args4j:args4j:2.33")
+    implementation(libs.args4j)
 }
 
 application {

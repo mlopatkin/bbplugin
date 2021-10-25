@@ -18,6 +18,8 @@ pluginManagement {
     includeBuild("build-logic")
 }
 
+enableFeaturePreview("VERSION_CATALOGS")
+
 include("api")
 include("cli")
 include("gradle-plugin")

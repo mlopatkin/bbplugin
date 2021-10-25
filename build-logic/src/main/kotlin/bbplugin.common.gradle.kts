@@ -31,6 +31,6 @@ java {
 }
 
 checkstyle {
-    toolVersion = "8.2"
+    toolVersion = buildLibs.versions.build.checkstyle.get()
     configFile = rootProject.file("config/checkstyle/checkstyle.xml")
 }

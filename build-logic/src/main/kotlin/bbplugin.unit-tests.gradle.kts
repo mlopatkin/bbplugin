@@ -19,5 +19,5 @@ plugins {
 }
 
 dependencies {
-    testImplementation("junit:junit:4.11")
+    testImplementation(buildLibs.test.junit)
 }
