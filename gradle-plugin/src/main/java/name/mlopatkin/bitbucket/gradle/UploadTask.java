@@ -17,75 +17,44 @@
 package name.mlopatkin.bitbucket.gradle;
 
 import org.gradle.api.DefaultTask;
-import org.gradle.api.provider.Property;
-import org.gradle.api.provider.Provider;
+import org.gradle.api.file.RegularFileProperty;
 import org.gradle.api.tasks.Input;
-import org.gradle.api.tasks.InputFile;
+import org.gradle.api.tasks.Nested;
 import org.gradle.api.tasks.TaskAction;
+import org.gradle.workers.WorkQueue;
+import org.gradle.workers.WorkerExecutor;
 
-import name.mlopatkin.bitbucket.api.Bitbucket;
+import javax.inject.Inject;
 
-import java.io.File;
-import java.util.concurrent.ExecutionException;
+public abstract class UploadTask extends DefaultTask {
+    private final BitbucketPluginExtension mBitbucketParams;
 
-class UploadTask extends DefaultTask {
-    public static final String UPLOAD_TASK_NAME = "bitbucketUpload";
-
-    private final Property<String> mUsername;
-    private final Property<String> mRepository;
-
-    private Provider<Bitbucket> mBitbucket;
-
-    private File mFileToUpload;
-
+    @Inject
     public UploadTask() {
-        mRepository = getProject().getObjects().property(String.class);
-        mUsername = getProject().getObjects().property(String.class);
-    }
-
-    void setBitbucket(Provider<Bitbucket> bitbucket) {
-        mBitbucket = bitbucket;
+        mBitbucketParams = getProject().getExtensions().getByType(BitbucketPluginExtension.class);
     }
 
     @Input
-    public String getRepository() {
-        return mRepository.get();
+    public abstract RegularFileProperty getFileToUpload();
+
+    @Nested
+    protected BitbucketPluginExtension getBitbucketParams() {
+        return mBitbucketParams;
     }
 
-    public void setRepository(String repo) {
-        mRepository.set(repo);
-    }
-
-    void setRepositoryProvider(Provider<String> repo) {
-        mRepository.set(repo);
-    }
-
-    @Input
-    public String getUsername() {
-        return mUsername.get();
-    }
-
-    public void setUsername(String username) {
-        mUsername.set(username);
-    }
-
-    void setUsernameProvider(Provider<String> usernameProvider) {
-        mUsername.set(usernameProvider);
-    }
-
-    @InputFile
-    public File getFileToUpload() {
-        return mFileToUpload;
-    }
-
-    public void setFileToUpload(File fileToUpload) {
-        mFileToUpload = fileToUpload;
-    }
+    @Inject
+    protected abstract WorkerExecutor getWorkerExecutor();
 
     @TaskAction
-    public void action() throws ExecutionException, InterruptedException {
-        mBitbucket.get().getRepository(mUsername.get(), mRepository.get()).addDownloadFromFile(
-                mFileToUpload).get();
+    void action() {
+        WorkQueue workQueue = getWorkerExecutor().noIsolation();
+        workQueue.submit(UploadJob.class, parameters -> {
+            parameters.getBaseUrl().set(getBitbucketParams().getBitbucketApiUrl());
+            parameters.getRepository().set(getBitbucketParams().getRepository());
+            parameters.getUsername().set(getBitbucketParams().getUsername());
+            parameters.getPassword().set(getBitbucketParams().getApplicationPassword());
+            parameters.getFileToUpload().set(getFileToUpload());
+        });
     }
 }
 

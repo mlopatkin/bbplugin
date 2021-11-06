@@ -27,7 +27,6 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import java.io.File
-import java.io.IOException
 import java.nio.file.Files
 import java.nio.file.StandardOpenOption
 
@@ -66,7 +65,7 @@ class BitbucketPluginUploadIntegrationTest {
                 applicationPassword = '$TEST_APP_PASSWORD'
                 bitbucketApiUrl = 'http://localhost:8888/'
             }
-            bitbucketUpload {
+            tasks.register("bitbucketUpload", name.mlopatkin.bitbucket.gradle.UploadTask) {
                 fileToUpload = project.file('test_file.txt')
             }
             """.trimIndent()
@@ -78,9 +77,9 @@ class BitbucketPluginUploadIntegrationTest {
                 .withPluginClasspath()
                 .build()
         assertEquals(result.task(":bitbucketUpload")?.outcome ?: fail("Task didn't run"), TaskOutcome.SUCCESS)
+        wireMockRule.verify(WireMock.postRequestedFor(WireMock.urlEqualTo("/repositories/mlopatkin/snippets/downloads")))
     }
 
-    @Throws(IOException::class)
     private fun writeFile(destination: File, content: String) {
         Files.write(destination.toPath(), setOf(content), StandardOpenOption.CREATE)
     }

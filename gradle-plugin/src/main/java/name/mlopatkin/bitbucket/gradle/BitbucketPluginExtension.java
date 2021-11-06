@@ -16,9 +16,9 @@
 
 package name.mlopatkin.bitbucket.gradle;
 
-import org.gradle.api.model.ObjectFactory;
 import org.gradle.api.provider.Property;
-import org.gradle.api.provider.Provider;
+import org.gradle.api.tasks.Input;
+import org.gradle.api.tasks.Internal;
 
 import name.mlopatkin.bitbucket.api.Bitbucket;
 
@@ -28,74 +28,28 @@ import javax.inject.Inject;
 /**
  * Global bitbucket plugin configuration.
  */
-public class BitbucketPluginExtension {
+public abstract class BitbucketPluginExtension {
     public static final String PLUGIN_EXT_NAME = "bitbucket";
 
-    private final Property<String> mRepository;
-    private final Property<String> mUsername;
-    private final Property<String> mApplicationPassword;
-    private final Property<String> mBitbucketApiUrl;
+    /** A repository to upload file into. */
+    @Input
+    public abstract Property<String> getRepository();
+
+    /** A username of the owner of the repository. */
+    @Input
+    public abstract Property<String> getUsername();
+
+    /** An application password for the {@link #getUsername()}. */
+    @Internal
+    public abstract Property<String> getApplicationPassword();
+
+    /** Base URL to be used to talk with Bitbucket. Only needs to be specified if non-default has to be used. */
+    @Input
+    public abstract Property<String> getBitbucketApiUrl();
 
     /** Constructor for Gradle to use. Do not call directly. */
     @Inject
-    public BitbucketPluginExtension(ObjectFactory factory) {
-        mRepository = factory.property(String.class);
-        mUsername = factory.property(String.class);
-        mApplicationPassword = factory.property(String.class);
-        mBitbucketApiUrl = factory.property(String.class);
-        mBitbucketApiUrl.set(Bitbucket.API_ENDPOINT);
-    }
-
-    /**
-     * Sets a repository name to use.
-     *
-     * @param repository the repository name
-     */
-    public void setRepository(String repository) {
-        mRepository.set(repository);
-    }
-
-    /**
-     * Sets the username to use for authentication.
-     *
-     * @param username the username
-     */
-    public void setUsername(String username) {
-        mUsername.set(username);
-    }
-
-    /**
-     * Sets the application password.
-     *
-     * @param applicationPassword the application password
-     */
-    public void setApplicationPassword(String applicationPassword) {
-        mApplicationPassword.set(applicationPassword);
-    }
-
-    /**
-     * Sets the Bitbucket API URL to use. It is mostly intended for functional testing of the plugin
-     * itself. The default already points to the proper location.
-     *
-     * @param apiUrl the API url.
-     */
-    public void setBitbucketApiUrl(String apiUrl) {
-        mBitbucketApiUrl.set(apiUrl);
-    }
-
-    Provider<String> getRepositoryProvider() {
-        return mRepository;
-    }
-
-    Provider<String> getUsernameProvider() {
-        return mUsername;
-    }
-
-    Provider<String> getApplicationPasswordProvider() {
-        return mApplicationPassword;
-    }
-
-    Provider<String> getBitbucketApiUrlProvider() {
-        return mBitbucketApiUrl;
+    public BitbucketPluginExtension() {
+        getBitbucketApiUrl().convention(Bitbucket.API_ENDPOINT);
     }
 }
