@@ -14,9 +14,12 @@
  * limitations under the License.
  */
 
+@Suppress("DSL_SCOPE_VIOLATION")  // https://youtrack.jetbrains.com/issue/KTIJ-19369
 plugins {
     id("bbplugin.library")
     id("bbplugin.unit-tests")
+
+    alias(libs.plugins.shadow)
 }
 
 dependencies {
