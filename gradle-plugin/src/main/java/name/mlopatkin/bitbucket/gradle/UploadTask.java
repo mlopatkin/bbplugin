@@ -57,7 +57,9 @@ public abstract class UploadTask extends DefaultTask {
 
     @TaskAction
     void action() {
-        WorkQueue workQueue = getWorkerExecutor().noIsolation();
+        WorkQueue workQueue = getWorkerExecutor().classLoaderIsolation(spec -> {
+            spec.getClasspath().from()
+        });
         workQueue.submit(UploadJob.class, parameters -> {
             parameters.getBaseUrl().set(getBitbucketParams().getBitbucketApiUrl());
             parameters.getRepository().set(getBitbucketParams().getRepository());

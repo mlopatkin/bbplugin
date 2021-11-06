@@ -20,5 +20,6 @@ plugins {
 }
 
 dependencies {
+    testImplementation(kotlin("stdlib"))
     testImplementation(buildLibs.test.junit)
 }

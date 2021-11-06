@@ -18,10 +18,22 @@ plugins {
     id("bbplugin.unit-tests")
 }
 
+// Bundled dependencies
+val bundled: Configuration by configurations.creating
+
 dependencies {
-    implementation(project(":api"))
+    compileOnly(project(":api"))
+
+    bundled(project(":api", configuration = "shadow"))
 
     testImplementation(libs.test.wiremock)
+}
+
+tasks.named<ProcessResources>("processResources") {
+    into("name/mlopatkin/bitbucket/gradle") {
+        from(bundled.asFileTree)
+        rename { "api.jar" }
+    }
 }
 
 gradlePlugin {
