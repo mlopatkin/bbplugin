@@ -20,10 +20,14 @@ import org.gradle.api.file.RegularFileProperty;
 import org.gradle.api.provider.Property;
 import org.gradle.workers.WorkParameters;
 
-public interface UploadJobParameters extends WorkParameters {
+interface UploadJobParameters extends WorkParameters {
     RegularFileProperty getFileToUpload();
+
     Property<String> getBaseUrl();
+
     Property<String> getRepository();
+
     Property<String> getUsername();
+
     Property<String> getPassword();
 }

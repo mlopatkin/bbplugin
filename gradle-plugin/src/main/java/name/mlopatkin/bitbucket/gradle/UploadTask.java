@@ -26,14 +26,24 @@ import org.gradle.workers.WorkerExecutor;
 
 import javax.inject.Inject;
 
+/**
+ * A task class to upload a single file to the Bitbucket project's "Downloads" tab.
+ */
 public abstract class UploadTask extends DefaultTask {
     private final BitbucketPluginExtension mBitbucketParams;
 
+    /**
+     * Do not call this constructor directly, use
+     * {@link org.gradle.api.tasks.TaskContainer#register(String, Class)} instead.
+     */
     @Inject
     public UploadTask() {
         mBitbucketParams = getProject().getExtensions().getByType(BitbucketPluginExtension.class);
     }
 
+    /**
+     * The file to upload.
+     */
     @Input
     public abstract RegularFileProperty getFileToUpload();
 
