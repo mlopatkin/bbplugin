@@ -73,6 +73,7 @@ class BitbucketPluginUploadIntegrationTest {
         writeFile(testProjectDir.newFile("test_file.txt"), "Test")
         val result = GradleRunner.create()
                 .withProjectDir(testProjectDir.root)
+                .withGradleVersion("6.0.1")
                 .withArguments("bitbucketUpload", "--stacktrace")
                 .withPluginClasspath()
                 .build()
