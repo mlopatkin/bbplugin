@@ -28,5 +28,9 @@ dependencies {
 }
 
 tasks.test {
-    systemProperty("name.mlopatkin.bitbucket.plugin.classpath", plugin.resolve().joinToString(File.pathSeparator))
+    inputs.files(plugin)
+
+    systemProperty(
+            "name.mlopatkin.bitbucket.plugin.classpath",
+            plugin.resolve().joinToString(File.pathSeparator))
 }
