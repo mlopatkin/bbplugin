@@ -17,10 +17,13 @@
 package name.mlopatkin.bitbucket.gradle;
 
 import org.gradle.api.DefaultTask;
+import org.gradle.api.InvalidUserDataException;
 import org.gradle.api.file.RegularFileProperty;
+import org.gradle.api.provider.Property;
 import org.gradle.api.tasks.Input;
 import org.gradle.api.tasks.Nested;
 import org.gradle.api.tasks.TaskAction;
+import org.gradle.work.DisableCachingByDefault;
 import org.gradle.workers.WorkQueue;
 import org.gradle.workers.WorkerExecutor;
 
@@ -29,6 +32,7 @@ import javax.inject.Inject;
 /**
  * A task class to upload a single file to the Bitbucket project's "Downloads" tab.
  */
+@DisableCachingByDefault
 public abstract class UploadTask extends DefaultTask {
     private final BitbucketPluginExtension mBitbucketParams;
 
@@ -48,7 +52,7 @@ public abstract class UploadTask extends DefaultTask {
     public abstract RegularFileProperty getFileToUpload();
 
     @Nested
-    protected BitbucketPluginExtension getBitbucketParams() {
+    protected BitbucketPluginExtension getBitbucket() {
         return mBitbucketParams;
     }
 
@@ -57,14 +61,26 @@ public abstract class UploadTask extends DefaultTask {
 
     @TaskAction
     void action() {
+        // The applicationPassword is not a part of the fingerprint, so we have to check it
+        // explicitly. All other Input are checked by the task snapshotting.
+        checkPropertySet(mBitbucketParams.getApplicationPassword(),
+                "bitbucket.applicationPassword");
+
         WorkQueue workQueue = getWorkerExecutor().noIsolation();
         workQueue.submit(UploadJob.class, parameters -> {
-            parameters.getBaseUrl().set(getBitbucketParams().getBitbucketApiUrl());
-            parameters.getRepository().set(getBitbucketParams().getRepository());
-            parameters.getUsername().set(getBitbucketParams().getUsername());
-            parameters.getPassword().set(getBitbucketParams().getApplicationPassword());
+            parameters.getBaseUrl().set(getBitbucket().getBitbucketApiUrl());
+            parameters.getRepository().set(getBitbucket().getRepository());
+            parameters.getUsername().set(getBitbucket().getUsername());
+            parameters.getPassword().set(getBitbucket().getApplicationPassword());
             parameters.getFileToUpload().set(getFileToUpload());
         });
+    }
+
+    private <T> void checkPropertySet(Property<T> property, String propertyName) {
+        if (!property.isPresent()) {
+            throw new InvalidUserDataException(
+                    String.format("No value has been specified for property '%s'", propertyName));
+        }
     }
 }
 
