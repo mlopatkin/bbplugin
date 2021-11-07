@@ -15,10 +15,6 @@
  */
 
 plugins {
-    `java`
+    java
     `maven-publish`
-}
-
-java {
-    withSourcesJar()
 }

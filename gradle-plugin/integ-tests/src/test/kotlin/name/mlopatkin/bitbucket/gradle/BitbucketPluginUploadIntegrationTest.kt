@@ -75,9 +75,10 @@ class BitbucketPluginUploadIntegrationTest {
                 .withProjectDir(testProjectDir.root)
                 .withGradleVersion("6.0.1")
                 .withArguments("bitbucketUpload", "--stacktrace")
-                .withPluginClasspath()
+                .withPluginClasspath(System.getProperty("name.mlopatkin.bitbucket.plugin.classpath").split(File.pathSeparatorChar).map { File(it) })
                 .build()
-        assertEquals(result.task(":bitbucketUpload")?.outcome ?: fail("Task didn't run"), TaskOutcome.SUCCESS)
+        assertEquals(result.task(":bitbucketUpload")?.outcome
+                ?: fail("Task didn't run"), TaskOutcome.SUCCESS)
         wireMockRule.verify(WireMock.postRequestedFor(WireMock.urlEqualTo("/repositories/mlopatkin/snippets/downloads")))
     }
 

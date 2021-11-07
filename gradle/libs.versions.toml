@@ -18,3 +18,6 @@ args4j = "args4j:args4j:2.33"
 
 test-junit = "junit:junit:4.11"
 test-wiremock = "com.github.tomakehurst:wiremock:2.8.0"
+
+[plugins]
+shadow = "com.github.johnrengelman.shadow:7.1.0"

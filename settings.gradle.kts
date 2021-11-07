@@ -23,5 +23,6 @@ enableFeaturePreview("VERSION_CATALOGS")
 include("api")
 include("cli")
 include("gradle-plugin")
+include("gradle-plugin:integ-tests")
 
 rootProject.name = "bbplugin"
