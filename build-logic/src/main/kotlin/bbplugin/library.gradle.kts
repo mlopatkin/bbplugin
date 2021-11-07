@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+package bbplugin
+
 plugins {
     `java-library`
     id("bbplugin.common")

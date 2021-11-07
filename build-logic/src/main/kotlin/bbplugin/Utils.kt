@@ -13,11 +13,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+package bbplugin
 
-plugins {
-    java
-}
+import org.gradle.accessors.dm.LibrariesForLibs
+import org.gradle.api.Project
+import org.gradle.kotlin.dsl.the
 
-dependencies {
-    testImplementation(buildLibs.test.junit)
-}
+// Workaround to expose version catalog to script plugins.
+// See https://github.com/gradle/gradle/issues/15383#issuecomment-779893192
+val Project.buildLibs: LibrariesForLibs
+    get() = the()

@@ -14,23 +14,12 @@
  * limitations under the License.
  */
 
+package bbplugin
+
 plugins {
     java
-    checkstyle
-}
+    kotlin("jvm")
 
-group = "name.mlopatkin.bitbucket"
-version = "0.4-SNAPSHOT"
-
-repositories {
-    mavenCentral()
-}
-
-java {
-    toolchain.languageVersion.set(JavaLanguageVersion.of(8))
-}
-
-checkstyle {
-    toolVersion = buildLibs.versions.build.checkstyle.get()
-    configFile = rootProject.file("config/checkstyle/checkstyle.xml")
+    id("bbplugin.common")
+    id("bbplugin.unit-tests")
 }

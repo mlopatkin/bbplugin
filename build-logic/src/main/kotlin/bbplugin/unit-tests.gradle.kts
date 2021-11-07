@@ -1,4 +1,3 @@
-
 /*
  * Copyright 2021 Mikhail Lopatkin
  *
@@ -15,10 +14,12 @@
  * limitations under the License.
  */
 
+package bbplugin
+
 plugins {
     java
-    kotlin("jvm")
+}
 
-    id("bbplugin.common")
-    id("bbplugin.unit-tests")
+dependencies {
+    testImplementation(buildLibs.test.junit)
 }

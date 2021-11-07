@@ -14,7 +14,27 @@
  * limitations under the License.
  */
 
+package bbplugin
+
 plugins {
     java
-    `maven-publish`
+    checkstyle
+}
+
+
+BuildEnvironment.checkTag()
+group = "name.mlopatkin.bitbucket"
+version = BuildEnvironment.formatVersion("0.4")
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    toolchain.languageVersion.set(JavaLanguageVersion.of(8))
+}
+
+checkstyle {
+    toolVersion = buildLibs.versions.build.checkstyle.get()
+    configFile = rootProject.file("config/checkstyle/checkstyle.xml")
 }

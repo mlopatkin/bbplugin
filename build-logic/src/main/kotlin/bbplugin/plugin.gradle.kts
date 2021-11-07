@@ -1,7 +1,3 @@
-import org.gradle.accessors.dm.LibrariesForLibs
-import org.gradle.api.Project
-import org.gradle.kotlin.dsl.the
-
 /*
  * Copyright 2021 Mikhail Lopatkin
  *
@@ -18,7 +14,10 @@ import org.gradle.kotlin.dsl.the
  * limitations under the License.
  */
 
-// Workaround to expose version catalog to script plugins.
-// See https://github.com/gradle/gradle/issues/15383#issuecomment-779893192
-val Project.buildLibs: LibrariesForLibs
-    get() = the()
+package bbplugin
+
+plugins {
+    `java-gradle-plugin`
+    id("bbplugin.common")
+    id("bbplugin.publish-common")
+}

@@ -14,8 +14,14 @@
  * limitations under the License.
  */
 
-plugins {
-    `java-gradle-plugin`
-    id("bbplugin.common")
-    id("bbplugin.publish-common")
+package bbplugin
+
+tasks.register("printEnvironment") {
+    doLast {
+        println("CI = ${BuildEnvironment.isCi}")
+        println("isSnapshot = ${BuildEnvironment.isSnapshotBuild}")
+        if (BuildEnvironment.hasTag) {
+            println("tag = ${BuildEnvironment.tag}")
+        }
+    }
 }
