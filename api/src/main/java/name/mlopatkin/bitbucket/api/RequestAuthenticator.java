@@ -27,33 +27,7 @@ import java.io.IOException;
  * The class is used to authenticate requests to the bitbucket API. Use one of the factory methods
  * to obtain an appropriate instance.
  */
-public class RequestAuthenticator implements Interceptor {
-    private static final String AUTH_HEADER = "Authorization";
-
-    private final String mMethod;
-    private final String mCredentials;
-
-    private RequestAuthenticator(String method, String credentials) {
-        mMethod = method;
-        mCredentials = credentials;
-    }
-
-    @Override
-    public Response intercept(Chain chain) throws IOException {
-        Request request = chain.request();
-        if (request.header(AUTH_HEADER) == null) {
-            request = request.newBuilder().addHeader(AUTH_HEADER, formatAuthHeader()).build();
-        }
-        return chain.proceed(request);
-    }
-
-    private String formatAuthHeader() {
-        if (mMethod == null) {
-            return mCredentials;
-        }
-        return mMethod + ' ' + mCredentials;
-    }
-
+public abstract class RequestAuthenticator {
     /**
      * Creates an authenticator for username and application password.
      * <p>
@@ -61,13 +35,13 @@ public class RequestAuthenticator implements Interceptor {
      * <a href="https://developer.atlassian.com/bitbucket/api/2/reference/meta/authentication#app-pw">App
      * passwords</a> in the API docs.
      *
-     * @param username the username
+     * @param username    the username
      * @param appPassword the application password
      * @return the authenticator
      */
     public static RequestAuthenticator createForApplicationPassword(String username,
-                                                                    String appPassword) {
-        return new RequestAuthenticator(null, Credentials.basic(username, appPassword));
+            String appPassword) {
+        return new RequestAuthenticatorImpl(null, Credentials.basic(username, appPassword));
     }
 
     /**
@@ -81,6 +55,42 @@ public class RequestAuthenticator implements Interceptor {
      * @return the authenticator
      */
     public static RequestAuthenticator createForOauthToken(String token) {
-        return new RequestAuthenticator("Bearer", token);
+        return new RequestAuthenticatorImpl("Bearer", token);
+    }
+
+    abstract Interceptor makeInterceptor();
+
+    private static class RequestAuthenticatorImpl extends RequestAuthenticator implements
+            Interceptor {
+        private static final String AUTH_HEADER = "Authorization";
+
+        private final String mMethod;
+        private final String mCredentials;
+
+        private RequestAuthenticatorImpl(String method, String credentials) {
+            mMethod = method;
+            mCredentials = credentials;
+        }
+
+        @Override
+        public Response intercept(Chain chain) throws IOException {
+            Request request = chain.request();
+            if (request.header(AUTH_HEADER) == null) {
+                request = request.newBuilder().addHeader(AUTH_HEADER, formatAuthHeader()).build();
+            }
+            return chain.proceed(request);
+        }
+
+        private String formatAuthHeader() {
+            if (mMethod == null) {
+                return mCredentials;
+            }
+            return mMethod + ' ' + mCredentials;
+        }
+
+        @Override
+        Interceptor makeInterceptor() {
+            return this;
+        }
     }
 }

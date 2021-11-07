@@ -59,7 +59,7 @@ public class Bitbucket implements AutoCloseable {
      */
     public Bitbucket(RequestAuthenticator authenticator, String apiEndpoint) {
         mHttpClient = new OkHttpClient.Builder()
-                .addInterceptor(authenticator)
+                .addInterceptor(authenticator.makeInterceptor())
                 .build();
 
         mRetrofit = new Retrofit.Builder()
