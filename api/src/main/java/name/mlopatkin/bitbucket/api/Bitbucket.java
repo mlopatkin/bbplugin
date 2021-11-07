@@ -19,7 +19,6 @@ package name.mlopatkin.bitbucket.api;
 import okhttp3.OkHttpClient;
 import retrofit2.Retrofit;
 import retrofit2.adapter.java8.Java8CallAdapterFactory;
-import retrofit2.converter.gson.GsonConverterFactory;
 
 import name.mlopatkin.bitbucket.api.rest.RepositoryEndpoint;
 
@@ -66,7 +65,6 @@ public class Bitbucket implements AutoCloseable {
         mRetrofit = new Retrofit.Builder()
                 .baseUrl(apiEndpoint)
                 .client(mHttpClient)
-                .addConverterFactory(GsonConverterFactory.create())
                 .addCallAdapterFactory(Java8CallAdapterFactory.create())
                 .build();
     }

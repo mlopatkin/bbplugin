@@ -22,7 +22,6 @@ plugins {
 dependencies {
     implementation(libs.retrofit.core)
     implementation(libs.retrofit.adapter.java8)
-    implementation(libs.retrofit.converter.gson)
 
     api(libs.okhttp.loggingInterceptor)
 }

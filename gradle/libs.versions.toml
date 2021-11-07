@@ -8,7 +8,6 @@ okhttp = "3.6.0"  # Should match the one used in retrofit
 [libraries]
 build-kotlin-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref="build-kotlin" }
 retrofit-core = { module = "com.squareup.retrofit2:retrofit", version.ref = "retrofit" }
-retrofit-converter-gson = { module = "com.squareup.retrofit2:converter-gson", version.ref = "retrofit" }
 retrofit-adapter-java8 = { module = "com.squareup.retrofit2:adapter-java8", version.ref = "retrofit" }
 
 # The version of the interceptor should match the version of OkHttp used in Retrofit
