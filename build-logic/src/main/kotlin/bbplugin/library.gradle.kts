@@ -24,7 +24,7 @@ plugins {
 
 publishing {
     publications {
-        create<MavenPublication>("bbpluginPublication") {
+        create<MavenPublication>("libraryMaven") {
             from(components["java"])
         }
     }

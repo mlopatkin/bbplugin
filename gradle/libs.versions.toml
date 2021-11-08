@@ -7,6 +7,7 @@ okhttp = "3.6.0"  # Should match the one used in retrofit
 
 [libraries]
 build-kotlin-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref="build-kotlin" }
+build-shadow-plugin = "gradle.plugin.com.github.johnrengelman:shadow:7.1.0"
 retrofit-core = { module = "com.squareup.retrofit2:retrofit", version.ref = "retrofit" }
 retrofit-adapter-java8 = { module = "com.squareup.retrofit2:adapter-java8", version.ref = "retrofit" }
 
@@ -18,5 +19,3 @@ args4j = "args4j:args4j:2.33"
 test-junit = "junit:junit:4.11"
 test-wiremock = "com.github.tomakehurst:wiremock:2.8.0"
 
-[plugins]
-shadow = "com.github.johnrengelman.shadow:7.1.0"

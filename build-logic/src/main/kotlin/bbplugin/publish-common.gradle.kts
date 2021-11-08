@@ -20,3 +20,8 @@ plugins {
     java
     `maven-publish`
 }
+
+java {
+    withJavadocJar()
+    withSourcesJar()
+}
