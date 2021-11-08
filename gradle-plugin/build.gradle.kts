@@ -1,5 +1,3 @@
-import com.github.jengelman.gradle.plugins.shadow.tasks.ConfigureShadowRelocation
-
 /*
  * Copyright 2017 Mikhail Lopatkin
  *
@@ -15,6 +13,9 @@ import com.github.jengelman.gradle.plugins.shadow.tasks.ConfigureShadowRelocatio
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
+import com.github.jengelman.gradle.plugins.shadow.tasks.ConfigureShadowRelocation
+
 @Suppress("DSL_SCOPE_VIOLATION")  // https://youtrack.jetbrains.com/issue/KTIJ-19369
 plugins {
     id("bbplugin.plugin")
@@ -23,19 +24,42 @@ plugins {
     alias(libs.plugins.shadow)
 }
 
-val shadowImplementation: Configuration by configurations.creating
+java {
+    withJavadocJar()
+    withSourcesJar()
+}
 
-configurations {
-    compileOnly {
-        extendsFrom(shadowImplementation)
-    }
-    testImplementation {
-        extendsFrom(shadowImplementation)
-    }
+// Define a special configuration for the dependencies that has to be bundled into the main plugin
+// JAR with relocation.
+val shadowImplementation: Configuration by configurations.creating {
+    isCanBeConsumed = false
+    isCanBeResolved = true
 }
 
 dependencies {
     shadowImplementation(project(":api"))
+}
+
+configurations {
+    // Add shadowed dependencies to the compilation classpath but not to the runtime one, so there
+    // are no dependencies in the generated POM.
+    compileOnly {
+        extendsFrom(shadowImplementation)
+    }
+    // Add shadowed dependencies to the test classpath as is.
+    testImplementation {
+        extendsFrom(shadowImplementation)
+    }
+    // Clean up artifacts for apiElements and runtimeElements to ensure that the shadowed Jar will
+    // be used as a main artifact and not the non-shadowed Jar which we disable. The symptom of this
+    // not working is the publication task complaining about:
+    //      "Artifact gradle-plugin-XX.YY.jar wasn't produced by this build"
+    apiElements {
+        artifacts.clear()
+    }
+    runtimeElements {
+        artifacts.clear()
+    }
 }
 
 gradlePlugin {
@@ -47,14 +71,14 @@ gradlePlugin {
     }
 }
 
-// The shadowJar configuration is based on
-// https://github.com/JLLeitschuh/ktlint-gradle/blob/master/plugin/build.gradle.kts
+val shadowJar = tasks.shadowJar
+
 val relocateShadowJar = tasks.register<ConfigureShadowRelocation>("relocateShadowJar") {
     prefix = "${project.group}.shadow"
-    target = tasks.shadowJar.get()
+    target = shadowJar.get()
 }
 
-tasks.shadowJar.configure {
+shadowJar.configure {
     dependsOn(relocateShadowJar)
     minimize()
     archiveClassifier.set("")
@@ -63,34 +87,11 @@ tasks.shadowJar.configure {
 
 // Add shadow jar to the Gradle module metadata api and runtime configurations
 artifacts {
-    runtimeElements(tasks.shadowJar)
-    apiElements(tasks.shadowJar)
-}
-
-tasks.whenTaskAdded {
-    if (name == "publishPluginJar" || name == "generateMetadataFileForPluginMavenPublication") {
-        dependsOn(tasks.shadowJar)
-    }
+    runtimeElements(shadowJar)
+    apiElements(shadowJar)
 }
 
 // Disabling default jar task as it is overridden by shadowJar
 tasks.jar.configure {
     enabled = false
-}
-
-// Need to move publishing configuration into afterEvaluate {}
-// to override changes done by "com.gradle.plugin-publish" plugin in afterEvaluate {} block
-// See PublishPlugin class for details
-afterEvaluate {
-    publishing {
-        publications {
-            withType<MavenPublication> {
-                // Special workaround to publish shadow jar instead of normal one. Name to override peeked here:
-                // https://github.com/gradle/gradle/blob/master/subprojects/plugin-development/src/main/java/org/gradle/plugin/devel/plugins/MavenPluginPublishPlugin.java#L73
-                if (name == "pluginMaven") {
-                    setArtifacts(listOf(tasks.shadowJar.get()))
-                }
-            }
-        }
-    }
 }
