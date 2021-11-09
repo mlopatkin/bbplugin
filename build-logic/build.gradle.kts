@@ -27,5 +27,6 @@ repositories {
 dependencies {
     implementation(files(libs.javaClass.superclass.protectionDomain.codeSource.location))
     implementation(libs.build.kotlin.plugin)
+    implementation(libs.build.nexus.plugin)
     implementation(libs.build.shadow.plugin)
 }

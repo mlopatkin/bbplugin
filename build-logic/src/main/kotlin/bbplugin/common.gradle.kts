@@ -19,12 +19,8 @@ package bbplugin
 plugins {
     java
     checkstyle
+    id("bbplugin.version")
 }
-
-
-BuildEnvironment.checkTag()
-group = "name.mlopatkin.bitbucket"
-version = BuildEnvironment.formatVersion("0.5")
 
 repositories {
     mavenCentral()

@@ -16,12 +16,26 @@
 
 package bbplugin
 
+plugins {
+    id("bbplugin.version")
+    id("io.github.gradle-nexus.publish-plugin")
+}
+
 tasks.register("printEnvironment") {
     doLast {
         println("CI = ${BuildEnvironment.isCi}")
         println("isSnapshot = ${BuildEnvironment.isSnapshotBuild}")
         if (BuildEnvironment.hasTag) {
             println("tag = ${BuildEnvironment.tag}")
+        }
+    }
+}
+
+nexusPublishing {
+    repositories {
+        sonatype {
+            nexusUrl.set(uri("https://s01.oss.sonatype.org/service/local/"))
+            snapshotRepositoryUrl.set(uri("https://s01.oss.sonatype.org/content/repositories/snapshots/"))
         }
     }
 }
