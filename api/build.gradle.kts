@@ -19,6 +19,8 @@ plugins {
     id("bbplugin.unit-tests")
 }
 
+description = "The java wrappers to work with the Bitbucket Cloud API."
+
 dependencies {
     implementation(libs.retrofit.core)
     implementation(libs.retrofit.adapter.java8)

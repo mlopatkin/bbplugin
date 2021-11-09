@@ -35,5 +35,41 @@ signing {
 publishing {
     publications.all {
         signing.sign(this)
+
+        if (this is MavenPublication) {
+            pom {
+                name.set("${groupId}:${artifactId}")
+                description.set(provider {
+                    if (project.description.isNullOrEmpty()) {
+                        throw GradleException("Expecting a description for project $project")
+                    }
+                    project.description
+                })
+
+                url.set("https://bitbucket.com/mlopatkin/bitbucket-plugin")
+
+                licenses {
+                    license {
+                        name.set("The Apache License, Version 2.0")
+                        url.set("https://www.apache.org/licenses/LICENSE-2.0.txt")
+                    }
+                }
+
+                developers {
+                    developer {
+                        name.set("Mikhail Lopatkin")
+                        email.set("me@mlopatkin.name")
+                        url.set("https://bitbucket.com/mlopatkin")
+                    }
+                }
+
+                scm {
+                    connection.set("scm:git:git://bitbucket.org/mlopatkin/bitbucket-plugin.git")
+                    developerConnection.set(
+                            "scm:git:ssh://bitbucket.org:mlopatkin/bitbucket-plugin.git")
+                    url.set("https://bitbucket.org/mlopatkin/bitbucket-plugin/src/master/")
+                }
+            }
+        }
     }
 }

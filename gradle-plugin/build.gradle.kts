@@ -19,6 +19,7 @@ plugins {
     id("bbplugin.unit-tests")
 }
 
+description = "A Gradle plugin to work with the Bitbucket Cloud API."
 dependencies {
     shadowImplementation(project(":api"))
 }
