@@ -3,16 +3,13 @@ build-checkstyle = "8.2"
 build-kotlin = "1.5.31"
 
 retrofit = "2.2.0"
-okhttp = "3.6.0"  # Should match the one used in retrofit
 
 [libraries]
 build-kotlin-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref="build-kotlin" }
 build-shadow-plugin = "gradle.plugin.com.github.johnrengelman:shadow:7.1.0"
+
 retrofit-core = { module = "com.squareup.retrofit2:retrofit", version.ref = "retrofit" }
 retrofit-adapter-java8 = { module = "com.squareup.retrofit2:adapter-java8", version.ref = "retrofit" }
-
-# The version of the interceptor should match the version of OkHttp used in Retrofit
-okhttp-loggingInterceptor = { module = "com.squareup.okhttp3:logging-interceptor", version.ref = "okhttp" }
 
 args4j = "args4j:args4j:2.33"
 
