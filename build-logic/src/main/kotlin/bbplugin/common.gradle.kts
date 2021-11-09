@@ -24,7 +24,7 @@ plugins {
 
 BuildEnvironment.checkTag()
 group = "name.mlopatkin.bitbucket"
-version = BuildEnvironment.formatVersion("0.4")
+version = BuildEnvironment.formatVersion("0.5")
 
 repositories {
     mavenCentral()
