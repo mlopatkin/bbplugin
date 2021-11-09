@@ -19,9 +19,21 @@ package bbplugin
 plugins {
     java
     `maven-publish`
+    signing
 }
 
 java {
     withJavadocJar()
     withSourcesJar()
+}
+
+signing {
+    useGpgCmd()
+}
+
+
+publishing {
+    publications.all {
+        signing.sign(this)
+    }
 }
