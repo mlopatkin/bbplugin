@@ -2,7 +2,7 @@
 build-checkstyle = "8.2"
 build-kotlin = "1.5.31"
 
-retrofit = "2.2.0"
+retrofit = "2.9.0"
 
 [libraries]
 build-kotlin-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref="build-kotlin" }
@@ -15,5 +15,5 @@ retrofit-adapter-java8 = { module = "com.squareup.retrofit2:adapter-java8", vers
 args4j = "args4j:args4j:2.33"
 
 test-junit = "junit:junit:4.11"
-test-wiremock = "com.github.tomakehurst:wiremock:2.8.0"
+test-wiremock = "com.github.tomakehurst:wiremock-jre8:2.31.0"
 
