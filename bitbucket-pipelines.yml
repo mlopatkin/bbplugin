@@ -11,7 +11,11 @@ pipelines:
           script:
             - export PYTHON_BINARY=python3
             - bash tools/hooks/lint-all.sh
-            - bash ./gradlew check --continue
+            - bash ./gradlew --continue check
+            - export ORG_GRADLE_PROJECT_bbplugin_signing_key=$(echo $GPG_KEY | base64 --decode)
+            - export ORG_GRADLE_PROJECT_sonatypeUsername=$SONATYPE_USERNAME
+            - export ORG_GRADLE_PROJECT_sonatypePassword=$SONATYPE_PASSWORD
+            - bash ./gradlew -Psigning.gnupg.executable=gpg publishToSonatype
           artifacts:
             - build/reports/**
   pull-requests:
