@@ -17,3 +17,5 @@ args4j = "args4j:args4j:2.33"
 test-junit = "junit:junit:4.11"
 test-wiremock = "com.github.tomakehurst:wiremock-jre8:2.31.0"
 
+[plugins]
+pluginpublish = "com.gradle.plugin-publish:0.17.0"

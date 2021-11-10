@@ -14,9 +14,12 @@
  * limitations under the License.
  */
 
+@Suppress("DSL_SCOPE_VIOLATION")  // https://youtrack.jetbrains.com/issue/KTIJ-19369
 plugins {
     id("bbplugin.shadowed-plugin")
     id("bbplugin.unit-tests")
+
+    alias(libs.plugins.pluginpublish)
 }
 
 description = "A Gradle plugin to work with the Bitbucket Cloud API."
@@ -29,6 +32,20 @@ gradlePlugin {
         create("bitbucketPlugin") {
             id = "name.mlopatkin.bitbucket"
             implementationClass = "name.mlopatkin.bitbucket.gradle.BitbucketPlugin"
+        }
+    }
+}
+
+pluginBundle {
+    website = "https://bitbucket.com/mlopatkin/bitbucket-plugin"
+    vcsUrl = "https://bitbucket.org/mlopatkin/bitbucket-plugin.git"
+
+    (plugins) {
+        "bitbucketPlugin" {
+            displayName = "Bitbucket Cloud API plugin"
+            description = project.description
+            version = project.version.toString()
+            tags = listOf("bitbucket")
         }
     }
 }
