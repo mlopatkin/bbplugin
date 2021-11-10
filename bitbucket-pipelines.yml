@@ -11,9 +11,26 @@ pipelines:
           script:
             - export PYTHON_BINARY=python3
             - bash tools/hooks/lint-all.sh
-            - bash ./gradlew check --continue
+            - bash ./gradlew --continue check
+            - export ORG_GRADLE_PROJECT_bbplugin_signing_key=$(echo $GPG_KEY | base64 --decode)
+            - export ORG_GRADLE_PROJECT_sonatypeUsername=$SONATYPE_USERNAME
+            - export ORG_GRADLE_PROJECT_sonatypePassword=$SONATYPE_PASSWORD
+            - bash ./gradlew -Psigning.gnupg.executable=gpg publishToSonatype
           artifacts:
             - build/reports/**
+  tags:
+    '**':
+      - step:
+          caches:
+            - gradle
+            - gradlewrapper
+          script:
+            - export PYTHON_BINARY=python3
+            - export BBPLUGIN_SNAPSHOT_BUILD=false
+            - export ORG_GRADLE_PROJECT_bbplugin_signing_key=$(echo $GPG_KEY | base64 --decode)
+            - export ORG_GRADLE_PROJECT_sonatypeUsername=$SONATYPE_USERNAME
+            - export ORG_GRADLE_PROJECT_sonatypePassword=$SONATYPE_PASSWORD
+            - env "ORG_GRADLE_PROJECT_gradle.publish.key=$GRADLE_PUBLISH_KEY" "ORG_GRADLE_PROJECT_gradle.publish.secret=$GRADLE_PUBLISH_SECRET" bash -c ./gradlew -Psigning.gnupg.executable=gpg --continue publishToSonatype closeSonatypeStagingRepository publishPlugins
   pull-requests:
     '**':
       - step:

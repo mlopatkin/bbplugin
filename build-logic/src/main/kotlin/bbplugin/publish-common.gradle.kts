@@ -29,6 +29,14 @@ java {
 
 signing {
     useGpgCmd()
+
+    if (BuildEnvironment.isCi) {
+        val signingKey = findProperty("bbplugin_signing_key")
+        val keyPassword = findProperty("bbplugin_signing_key_password") ?: ""
+        if (signingKey != null) {
+            useInMemoryPgpKeys(signingKey.toString(), keyPassword.toString())
+        }
+    }
 }
 
 
