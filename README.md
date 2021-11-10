@@ -7,6 +7,7 @@ command-line client and gradle plugin. It is written in Java 8.
 So far the plugin can only upload stuff to the "Downloads" section of the repository. This can be
 done as follows (Kotlin DSL):
 ```
+import name.mlopatkin.bitbucket.gradle.UploadTask
 plugins {
   id("name.mlopatkin.bitbucket") version "0.5"
 }
@@ -20,11 +21,11 @@ bitbucket {
   applicationPassword.set(providers.environmentVariable("MY_APP_PASSWORD"))
 }
 // You have to define a task for each file you want to upload
-tasks.register("bitbucketUpload", name.mlopatkin.bitbucket.gradle.UploadTask::class) {
+tasks.register<UploadTask>("bitbucketUpload") {
   fileToUpload.set("path/to/file/to/upload")
 }
 // It is also possible to set up uploading a task output with implicit dependency edge
-tasks.register("bitbucketUploadJar", name.mlopatkin.bitbucket.gradle.UploadTask::class) {
+tasks.register<UploadTask>("bitbucketUploadJar") {
   fileToUpload.set(tasks.named<Jar>("jar").flatMap { it.archiveFile })
 }
 ```
