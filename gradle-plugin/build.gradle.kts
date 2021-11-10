@@ -32,6 +32,8 @@ gradlePlugin {
         create("bitbucketPlugin") {
             id = "name.mlopatkin.bitbucket"
             implementationClass = "name.mlopatkin.bitbucket.gradle.BitbucketPlugin"
+            displayName = "Bitbucket API Gradle Plugin"
+            description = project.description
         }
     }
 }
