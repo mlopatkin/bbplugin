@@ -34,3 +34,9 @@ checkstyle {
     toolVersion = buildLibs.versions.build.checkstyle.get()
     configFile = rootProject.file("config/checkstyle/checkstyle.xml")
 }
+
+// Produce reproducible archives
+tasks.withType<AbstractArchiveTask>().configureEach {
+    isPreserveFileTimestamps = false
+    isReproducibleFileOrder = true
+}
