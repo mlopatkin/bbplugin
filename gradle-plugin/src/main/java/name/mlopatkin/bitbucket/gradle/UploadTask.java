@@ -20,8 +20,10 @@ import org.gradle.api.DefaultTask;
 import org.gradle.api.InvalidUserDataException;
 import org.gradle.api.file.RegularFileProperty;
 import org.gradle.api.provider.Property;
-import org.gradle.api.tasks.Input;
+import org.gradle.api.tasks.InputFile;
 import org.gradle.api.tasks.Nested;
+import org.gradle.api.tasks.PathSensitive;
+import org.gradle.api.tasks.PathSensitivity;
 import org.gradle.api.tasks.TaskAction;
 import org.gradle.work.DisableCachingByDefault;
 import org.gradle.workers.WorkQueue;
@@ -30,7 +32,9 @@ import org.gradle.workers.WorkerExecutor;
 import javax.inject.Inject;
 
 /**
- * A task class to upload a single file to the Bitbucket project's "Downloads" tab.
+ * A task class to upload a single file to the Bitbucket project's "Downloads" tab. This task is
+ * never up-to-date: an uploaded download may be deleted or overwritten by some other means so
+ * up-to-date-ness make little sense. There is no way to get a fingerprint from the API as well.
  * <p>
  * This class is not designed for extension despite being abstract, it is a Gradle way of getting
  * dependencies injected.
@@ -49,11 +53,13 @@ public abstract class UploadTask extends DefaultTask {
     }
 
     /**
-     * The file to upload.
+     * The file to upload. The file will be uploaded under its base name, overwriting an existing
+     * one if it is present.
      *
      * @return a property to read/configure file to upload
      */
-    @Input
+    @InputFile
+    @PathSensitive(PathSensitivity.NAME_ONLY)  // Name becomes the name of the uploaded download.
     public abstract RegularFileProperty getFileToUpload();
 
     @Nested
