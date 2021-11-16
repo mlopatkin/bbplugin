@@ -10,7 +10,6 @@ build-nexus-plugin = "io.github.gradle-nexus:publish-plugin:1.1.0"
 build-shadow-plugin = "gradle.plugin.com.github.johnrengelman:shadow:7.1.0"
 
 retrofit-core = { module = "com.squareup.retrofit2:retrofit", version.ref = "retrofit" }
-retrofit-adapter-java8 = { module = "com.squareup.retrofit2:adapter-java8", version.ref = "retrofit" }
 
 args4j = "args4j:args4j:2.33"
 
