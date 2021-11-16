@@ -33,25 +33,34 @@ public abstract class BitbucketPluginExtension {
 
     /**
      * A repository to upload file into.
+     *
+     * @return a property to read/configure repository name
      */
     @Input
     public abstract Property<String> getRepository();
 
     /**
-     * A username of the owner of the repository.
+     * A username of the owner of the repository. This account is used for upload as well.
+     *
+     * @return a property to read/configure repository's owner name
      */
     @Input
     public abstract Property<String> getUsername();
 
     /**
-     * An application password for the {@link #getUsername()}.
+     * An application password for the {@link #getUsername()}. You can wire it to a provider of the
+     * environment variable or gradle property.
+     *
+     * @return a property to read/configure application password
      */
     @Internal
     public abstract Property<String> getApplicationPassword();
 
     /**
-     * Base URL to be used to talk with Bitbucket. Only needs to be specified if non-default has
+     * A base URL to be used to talk with Bitbucket. Only needs to be specified if non-default has
      * to be used.
+     *
+     * @return a property to read/configure base Bitbucket API URL.
      */
     @Input
     public abstract Property<String> getBitbucketApiUrl();

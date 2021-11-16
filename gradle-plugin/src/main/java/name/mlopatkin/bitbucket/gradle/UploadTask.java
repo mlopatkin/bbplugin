@@ -31,8 +31,11 @@ import javax.inject.Inject;
 
 /**
  * A task class to upload a single file to the Bitbucket project's "Downloads" tab.
+ * <p>
+ * This class is not designed for extension despite being abstract, it is a Gradle way of getting
+ * dependencies injected.
  */
-@DisableCachingByDefault
+@DisableCachingByDefault(because = "Has a side effect of calling an external service")
 public abstract class UploadTask extends DefaultTask {
     private final BitbucketPluginExtension mBitbucketParams;
 
@@ -47,6 +50,8 @@ public abstract class UploadTask extends DefaultTask {
 
     /**
      * The file to upload.
+     *
+     * @return a property to read/configure file to upload
      */
     @Input
     public abstract RegularFileProperty getFileToUpload();
