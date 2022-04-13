@@ -20,7 +20,7 @@ import org.gradle.api.GradleException
 
 object BuildEnvironment {
     val tag: String? = System.getenv("BITBUCKET_TAG")
-    private val tagRe = Regex("^v(?<version>\\d+(?:\\.\\d)*)-(?<rc>rc\\d+)\$")
+    private val tagRe = Regex("^v(?<version>\\d+(?:\\.\\d)*)(?:-(?<rc>rc\\d+))?\$")
     private val parsedTag = tag?.let { tagRe.matchEntire(it) }
 
     val isCi = System.getenv("CI") != null
