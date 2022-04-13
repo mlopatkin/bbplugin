@@ -25,6 +25,7 @@ plugins {
 publishing {
     publications {
         create<MavenPublication>("libraryMaven") {
+            signing.sign(this)
             from(components["java"])
         }
     }

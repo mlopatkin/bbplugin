@@ -42,8 +42,6 @@ signing {
 
 publishing {
     publications.all {
-        signing.sign(this)
-
         if (this is MavenPublication) {
             pom {
                 name.set("${groupId}:${artifactId}")

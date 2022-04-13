@@ -34,6 +34,7 @@ gradlePlugin {
             implementationClass = "name.mlopatkin.bitbucket.gradle.BitbucketPlugin"
             displayName = "Bitbucket API Gradle Plugin"
             description = project.description
+
         }
     }
 }
@@ -41,13 +42,5 @@ gradlePlugin {
 pluginBundle {
     website = "https://bitbucket.com/mlopatkin/bitbucket-plugin"
     vcsUrl = "https://bitbucket.org/mlopatkin/bitbucket-plugin.git"
-
-    (plugins) {
-        "bitbucketPlugin" {
-            displayName = "Bitbucket Cloud API plugin"
-            description = project.description
-            version = project.version.toString()
-            tags = listOf("bitbucket")
-        }
-    }
+    tags = listOf("bitbucket")
 }

@@ -43,8 +43,7 @@ configurations {
     }
     // Add shadowed dependencies to the test classpath as is.
     testImplementation {
-        extendsFrom(shadowImplementation)
-    }
+        extendsFrom(shadowImplementation)    }
     // Clean up artifacts for apiElements and runtimeElements to ensure that the shadowed Jar will
     // be used as a main artifact and not the non-shadowed Jar which we disable. The symptom of this
     // not working is the publication task complaining about:
@@ -70,15 +69,4 @@ shadowJar.configure {
     minimize()
     archiveClassifier.set("")
     configurations = listOf(shadowImplementation)
-}
-
-// Add shadow jar to the Gradle module metadata api and runtime configurations
-artifacts {
-    runtimeElements(shadowJar)
-    apiElements(shadowJar)
-}
-
-// Disabling default jar task as it is overridden by shadowJar
-tasks.jar.configure {
-    enabled = false
 }
